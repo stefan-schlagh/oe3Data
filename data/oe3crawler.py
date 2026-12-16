@@ -305,6 +305,8 @@ class TrackAnalyzer:
 
         # group by week
         #df = df.resample('W', on='date_')[df.columns].sum()
+        print(df.dtypes)
+        df = df.apply(pd.to_numeric)
         df = df.resample('W').sum()
 
         print("\ngrouped by week")
