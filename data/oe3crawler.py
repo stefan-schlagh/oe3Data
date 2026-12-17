@@ -238,7 +238,7 @@ class TrackAnalyzer:
     def readTracks(self):
         self.dfTracks = pd.read_csv('tracks.csv')
         # drop last column
-        self.dfTracks.drop(self.dfTracks.columns[len(self.dfTracks.columns)-1], axis=1, inplace=True)
+        self.dfTracks = self.dfTracks.drop(self.dfTracks.columns[len(self.dfTracks.columns)-1], axis=1)
 
         print("\nself.dfTracks")
         print(self.dfTracks)
@@ -268,9 +268,9 @@ class TrackAnalyzer:
         df["date_"] = df["date"].apply( lambda df : 
             datetime.datetime(year=df.year, month=df.month, day=df.day))
         # set index column	
-        df.set_index(df["date_"],inplace=True)
+        df = df.set_index(df["date_"])
         # drop column "date"
-        df.drop(df.columns[[0]], axis=1, inplace=True)
+        df = df.drop(df.columns[[0]], axis=1)
 
         return df
 
@@ -326,10 +326,10 @@ class TrackAnalyzer:
         df = pd.read_csv(fileName)
         # delete first and last column
         firstDate = self.dates[0]
-        df.drop(str(firstDate.date()), axis=1, inplace=True)
+        df = df.drop(str(firstDate.date()), axis=1)
         self.dates.remove(firstDate)
         lastDate = self.dates[len(self.dates) - 1]
-        df.drop(str(lastDate.date()), axis=1, inplace=True)
+        df = df.drop(str(lastDate.date()), axis=1)
         self.dates.remove(lastDate)
 
         # sort
@@ -337,7 +337,7 @@ class TrackAnalyzer:
         print(self.dates)
         for date in self.dates:
 
-            df.sort_values(by=str(date.date()), inplace=True, ascending=False)
+            df = df.sort_values(by=str(date.date()), ascending=False)
             df = df.reset_index(drop=True)
 
             # add track if not already here
@@ -383,16 +383,16 @@ class TrackAnalyzer:
         df = pd.read_csv(fileName)
         # delete first and last column
         firstDate = self.dates[0]
-        df.drop(str(firstDate.date()), axis=1, inplace=True)
+        df = df.drop(str(firstDate.date()), axis=1)
         self.dates.remove(firstDate)
         lastDate = self.dates[len(self.dates) - 1]
-        df.drop(str(lastDate.date()), axis=1, inplace=True)
+        df = df.drop(str(lastDate.date()), axis=1)
         self.dates.remove(lastDate)
         # sort
         interpretersTopTitles = []
         for date in self.dates:
 
-            df.sort_values(by=str(date.date()), inplace=True, ascending=False)
+            df = df.sort_values(by=str(date.date()), ascending=False)
             df = df.reset_index(drop=True)
 
             # add track if not already here
